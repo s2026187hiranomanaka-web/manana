@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5eadb">
+  <title>ToDoカレンダー</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <main class="app">
+    <header class="app-header">
+      <img class="app-icon" src="image/todo.svg" alt="">
+      <div>
+        <p class="eyebrow">MY SCHEDULE</p>
+        <h1>ToDoカレンダー</h1>
+      </div>
+      <div class="header-side">
+        <span id="remaining-count">0件の予定</span>
+      </div>
+    </header>
+
+    <section class="calendar-section" id="calendar-view" aria-labelledby="month-heading">
+      <div class="month-heading-row">
+        <div class="month-title-area">
+          <p class="section-kicker">MONTHLY CALENDAR</p>
+          <h2 id="month-heading" aria-live="polite"></h2>
+        </div>
+        <nav class="month-navigation" aria-label="月の移動">
+          <button id="prev-month" class="nav-button" type="button" aria-label="前の月">‹</button>
+          <button id="today-button" class="today-button" type="button">今月</button>
+          <button id="next-month" class="nav-button" type="button" aria-label="次の月">›</button>
+        </nav>
+      </div>
+
+      <form id="goal-form" class="goal-form">
+        <label for="month-goal">今月の目標</label>
+        <div class="goal-input-row">
+          <input id="month-goal" type="text" maxlength="80" placeholder="">
+          <button type="submit">保存</button>
+        </div>
+        <p id="goal-message" class="form-message" aria-live="polite"></p>
+      </form>
+
+      <div class="calendar-scroll">
+        <div class="calendar-grid" id="calendar-grid" role="grid" aria-label="月間カレンダー">
+          <div class="weekday weekday-sun" role="columnheader">日</div>
+          <div class="weekday" role="columnheader">月</div>
+          <div class="weekday" role="columnheader">火</div>
+          <div class="weekday" role="columnheader">水</div>
+          <div class="weekday" role="columnheader">木</div>
+          <div class="weekday" role="columnheader">金</div>
+          <div class="weekday weekday-sat" role="columnheader">土</div>
+        </div>
+      </div>
+
+      <p class="calendar-hint">日付を押すと予定を追加できます。予定名を押すと詳細を編集できます。</p>
+
+      <div class="legend" aria-label="カテゴリーの色分け">
+        <span><i class="legend-dot club"></i>部活</span>
+        <span><i class="legend-dot study"></i>テスト・勉強</span>
+        <span><i class="legend-dot submit"></i>提出物</span>
+        <span><i class="legend-dot event"></i>学校行事</span>
+        <span><i class="legend-dot other"></i>その他</span>
+      </div>
+    </section>
+
+    <section class="board-section" id="board-view" hidden aria-labelledby="board-heading">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">PROGRESS BOARD</p>
+          <h2 id="board-heading">進みぐあい</h2>
+        </div>
+        <p class="section-note">予定の状態を選んで変更できます。</p>
+      </div>
+
+      <div class="board-columns">
+        <section class="board-column">
+          <h3>未着手 <span id="todo-count">0</span></h3>
+          <div id="todo-board" class="board-list"></div>
+        </section>
+        <section class="board-column">
+          <h3>進行中 <span id="doing-count">0</span></h3>
+          <div id="doing-board" class="board-list"></div>
+        </section>
+        <section class="board-column">
+          <h3>完了 <span id="done-count">0</span></h3>
+          <div id="done-board" class="board-list"></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="todo-section" aria-labelledby="todo-heading">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">ADD A TASK</p>
+          <h2 id="todo-heading">予定を追加</h2>
+        </div>
+      </div>
+
+      <form id="todo-form" class="todo-form">
+        <label for="todo-input">やること</label>
+        <input id="todo-input" type="text" maxlength="100" required>
+
+        <div class="task-fields">
+          <div class="field-group">
+            <label for="todo-date">日付・期限</label>
+            <input id="todo-date" type="date" required>
+          </div>
+          <div class="field-group">
+            <label for="todo-category">カテゴリー</label>
+            <select id="todo-category">
+              <option value="club">部活</option>
+              <option value="study">テスト・勉強</option>
+              <option value="submit">提出物</option>
+              <option value="event">学校行事</option>
+              <option value="other" selected>その他</option>
+            </select>
+          </div>
+          <div class="field-group">
+            <label for="todo-priority">重要度</label>
+            <select id="todo-priority">
+              <option value="high">高</option>
+              <option value="medium" selected>中</option>
+              <option value="low">低</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="add-button" type="submit">＋ 予定を追加</button>
+      </form>
+    </section>
+
+    <section class="future-section" aria-labelledby="future-heading">
+      <div class="section-heading">
+        <div>
+          <p class="section-kicker">LOOKING AHEAD</p>
+          <h2 id="future-heading">今後の予定</h2>
+        </div>
+        <span class="section-note">重要度「高」・表示中の月より先</span>
+      </div>
+      <ul id="future-list" class="task-list"></ul>
+      <p id="future-empty" class="empty-message">今後の重要な予定はありません。</p>
+    </section>
+
+    <section id="undated-section" class="undated-section" aria-labelledby="undated-heading" hidden>
+      <div class="section-heading">
+        <h2 id="undated-heading">日付未設定のToDo</h2>
+      </div>
+      <ul id="undated-list" class="task-list"></ul>
+    </section>
+
+    <aside class="cheer-mascot" aria-label="今週の応援動物">
+      <img id="weekly-mascot" src="image/mascots/mascot-01.png" alt="旗を持って応援する動物">
+      <span>応援してるよ！</span>
+    </aside>
+
+    <dialog id="detail-dialog" class="detail-dialog">
+      <form id="detail-form" class="detail-form">
+        <div class="detail-heading">
+          <div>
+            <p class="section-kicker">TASK DETAILS</p>
+            <h2>予定の詳細</h2>
+          </div>
+          <button id="close-detail" class="close-button" type="button" aria-label="閉じる">×</button>
+        </div>
+
+        <p id="detail-task-name" class="detail-task-name"></p>
+        <p id="detail-task-date" class="detail-task-date"></p>
+
+        <div class="field-group">
+          <label for="detail-time">時間</label>
+          <input id="detail-time" type="time">
+          <p class="field-hint">時間を決めていない場合は空欄で大丈夫です。</p>
+        </div>
+
+        <div class="field-group">
+          <label for="detail-status">進みぐあい</label>
+          <select id="detail-status">
+            <option value="todo">未着手</option>
+            <option value="doing">進行中</option>
+            <option value="done">完了</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="detail-notes">追加情報・メモ</label>
+          <textarea id="detail-notes" rows="4" maxlength="500"></textarea>
+        </div>
+
+        <div class="detail-actions">
+          <button class="save-detail-button" type="submit">保存する</button>
+          <button id="cancel-detail" class="cancel-button" type="button">閉じる</button>
+        </div>
+      </form>
+    </dialog>
+  </main>
+
+  <nav class="bottom-bar" aria-label="表示と設定">
+    <button id="calendar-tab" class="bottom-tab is-active" type="button">
+      <span>▦</span>カレンダー
+    </button>
+    <button id="board-tab" class="bottom-tab" type="button">
+      <span>▤</span>ボード
+    </button>
+    <button id="settings-tab" class="bottom-tab" type="button">
+      <span>⚙</span>デザイン設定
+    </button>
+  </nav>
+
+  <section id="settings-page" class="settings-page" hidden aria-labelledby="settings-heading">
+    <div class="settings-panel">
+      <div class="settings-header">
+        <div>
+          <p class="section-kicker">PERSONALIZE</p>
+          <h2 id="settings-heading">デザイン設定</h2>
+        </div>
+        <button id="close-settings" class="close-button" type="button" aria-label="設定を閉じる">×</button>
+      </div>
+
+      <section class="setting-group">
+        <h3>カラー</h3>
+        <p>アプリ全体の色合いを選べます。</p>
+        <div id="theme-options" class="choice-grid" aria-label="カラー設定"></div>
+      </section>
+
+      <section class="setting-group">
+        <h3>フォント</h3>
+        <p>読みやすさに合わせて選べます。</p>
+        <div id="font-options" class="choice-grid font-choices" aria-label="フォント設定"></div>
+      </section>
+
+      <button id="reset-settings" class="reset-button" type="button">初期設定に戻す</button>
+    </div>
+  </section>
+
+  <footer class="app-footer">予定はこのブラウザに保存されます。</footer>
+</body>
+</html>

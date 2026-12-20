@@ -1,0 +1,26 @@
+todo_for_partner/
+│
+├── index.html
+├── style.css
+├── script.js
+│
+└── image/
+    ├── todo.svg
+    │
+    └── mascots/
+        ├── mascot-01.png
+        ├── mascot-02.png
+        ├── mascot-03.png
+        ├── mascot-04.png
+        ├── mascot-05.png
+        ├── mascot-06.png
+        ├── mascot-07.png
+        ├── mascot-08.png
+        ├── mascot-09.png
+        ├── mascot-10.png
+        ├── mascot-11.png
+        ├── mascot-12.png
+        ├── mascot-13.png
+        ├── mascot-14.png
+        ├── mascot-15.png
+        └── mascot-16.png
